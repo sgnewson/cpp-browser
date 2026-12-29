@@ -1,0 +1,10 @@
+{
+  "name": "Equity Ledger — CPP Investments FY2026",
+  "short_name": "Equity Ledger",
+  "description": "Search CPP Investments’ FY2026 foreign publicly traded equity holdings.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f5f1",
+  "theme_color": "#f3f5f1",
+  "icons": [{ "src": "/ledger.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
