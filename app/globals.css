@@ -235,6 +235,10 @@
 .numeric { font-variant-numeric: tabular-nums; }
 .value-cell { font-weight: 650; color: var(--primary); }
 .mobile-value { display: none; }
+.holding-sparkline { display: inline-block; vertical-align: middle; color: var(--primary); }
+.history-unavailable { color: var(--muted-foreground); }
+.exposure-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+.exposure-link .mobile-value { padding-inline-start: .25em; }
 .table-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; min-height: 4rem; padding: .5rem 1rem; border-top: 1px solid var(--border); }
 .page-button { display: inline-flex; gap: .25rem; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--border); border-radius: .5rem; padding-inline: .6rem; font-size: .875rem; color: var(--primary); }
 .page-button:not(:disabled):hover { background: var(--muted); }
@@ -249,14 +253,14 @@
   .report-stats { grid-template-columns: auto auto auto; justify-content: space-between; gap: .5rem; }
   .report-stats dd { font-size: clamp(1rem, 5vw, 1.45rem); }
   .holdings-table tbody { display: block; }
-  .holdings-table tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .85rem; padding: .75rem 1rem; }
+  .holdings-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .25rem .85rem; padding: .75rem 1rem; }
   .holdings-table tbody tr:first-child { border-top: 0; }
-  .holdings-table tbody th { flex-basis: 100%; }
+  .holdings-table tbody th { grid-column: 1 / -1; }
   .country-cell > span { background: none; padding: 0; }
   .numeric { white-space: nowrap; }
-  .holdings-table .value-cell { margin-inline-start: auto; }
+  .value-cell, .exposure-cell { text-align: end; }
+  .exposure-cell { min-height: 2.75rem; display: flex; align-items: center; justify-content: flex-end; }
   .mobile-value { display: inline; }
-  .desktop-value { display: none; }
 }
 
 @media (min-width: 40rem) {
@@ -270,8 +274,8 @@
 @media (min-width: 48rem) {
   .holdings-table th, .holdings-table td { padding-inline: 1.25rem; }
   .holdings-table tbody td, .holdings-table tbody th { padding-block: .7rem; }
-  .holdings-table thead th:first-child { width: 40%; }
-  .holdings-table thead th:nth-child(n+3), .holdings-table .numeric { text-align: right; white-space: nowrap; }
+  .holdings-table thead th:first-child { width: 30%; }
+  .holdings-table thead th:nth-child(n+3), .holdings-table .numeric, .history-cell, .exposure-cell { text-align: right; white-space: nowrap; }
 }
 
 @media (min-width: 64rem) {
