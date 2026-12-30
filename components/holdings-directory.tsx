@@ -18,6 +18,7 @@ const columns = [
 ] as const
 
 type Sort = { key: 0 | 2 | 3; direction: 1 | -1 }
+type SortMode = 'name' | 'value'
 
 export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings: Holding[]; year: number; disclosureDate: string }) {
   const [query, setQuery] = useState('')
@@ -25,6 +26,7 @@ export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings
   if (pagination.year !== year) setPagination({ year, page: 0 })
   const page = pagination.year === year ? pagination.page : 0
   const setPage = (page: number) => setPagination({ year, page })
+  const [sortMode, setSortMode] = useState<SortMode>('name')
   const [sort, setSort] = useState<Sort | null>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const ready = useSyncExternalStore(subscribe, () => true, () => false)
@@ -32,15 +34,14 @@ export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings
   const term = normalize(query)
   const matches = useMemo(() => {
     const results = term ? indexed.filter((entry) => entry.search.includes(term)) : [...indexed]
-    if (sort) {
-      results.sort((a, b) => {
-        const left = a.holding[sort.key]
-        const right = b.holding[sort.key]
-        return sort.direction * (typeof left === 'number' && typeof right === 'number' ? left - right : collator.compare(String(left), String(right)))
-      })
-    }
+    const activeSort: Sort = sort ?? (sortMode === 'value' ? { key: 2, direction: -1 } : { key: 0, direction: 1 })
+    results.sort((a, b) => {
+      const left = a.holding[activeSort.key]
+      const right = b.holding[activeSort.key]
+      return activeSort.direction * (typeof left === 'number' && typeof right === 'number' ? left - right : collator.compare(String(left), String(right)))
+    })
     return results
-  }, [indexed, sort, term])
+  }, [indexed, sort, sortMode, term])
   const pageCount = Math.ceil(matches.length / pageSize)
   const start = page * pageSize
   const visible = matches.slice(start, start + pageSize)
@@ -57,6 +58,13 @@ export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings
 
   function sortBy(key: Sort['key']) {
     setSort((current) => ({ key, direction: current?.key === key ? (current.direction === 1 ? -1 : 1) : (key === 2 ? -1 : 1) }))
+    setSortMode(key === 2 ? 'value' : 'name')
+    setPage(0)
+  }
+
+  function changeSortMode(mode: SortMode) {
+    setSortMode(mode)
+    setSort(null)
     setPage(0)
   }
 
@@ -69,11 +77,20 @@ export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings
             {term ? `${number.format(matches.length)} of ${number.format(holdings.length)} holdings` : `${number.format(holdings.length)} holdings`}
           </p>
         </div>
-        <div role="search" aria-label="Equity holdings" className="search-field">
-          <Search className="size-5 shrink-0" aria-hidden="true" />
-          <label htmlFor="company-search" className="sr-only">Search by company name</label>
-          <input id="company-search" ref={searchInput} type="search" value={query} onChange={(event) => updateQuery(event.target.value)} placeholder="Search by company name…" autoComplete="off" aria-controls="holdings-table" disabled={!ready} />
-          {query && <button type="button" onClick={clearQuery} aria-label="Clear search"><X className="size-4" aria-hidden="true" /></button>}
+        <div className="directory-controls">
+          <div className="sort-field">
+            <label htmlFor="sort-mode" className="sr-only">Sort by</label>
+            <select id="sort-mode" value={sortMode} onChange={(event) => changeSortMode(event.target.value as SortMode)} disabled={!ready}>
+              <option value="name">Name (A–Z)</option>
+              <option value="value">Value (high to low)</option>
+            </select>
+          </div>
+          <div role="search" aria-label="Equity holdings" className="search-field">
+            <Search className="size-5 shrink-0" aria-hidden="true" />
+            <label htmlFor="company-search" className="sr-only">Search by company name</label>
+            <input id="company-search" ref={searchInput} type="search" value={query} onChange={(event) => updateQuery(event.target.value)} placeholder="Search by company name…" autoComplete="off" aria-controls="holdings-table" disabled={!ready} />
+            {query && <button type="button" onClick={clearQuery} aria-label="Clear search"><X className="size-4" aria-hidden="true" /></button>}
+          </div>
         </div>
       </div>
       <div className="holdings-panel">
@@ -82,10 +99,11 @@ export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings
           <thead role="rowgroup">
             <tr role="row">
               {columns.map(({ key, name, unit }) => {
-                const active = sort?.key === key
-                const Icon = active ? (sort.direction === 1 ? ArrowUp : ArrowDown) : ArrowDownUp
+                const activeSort: Sort = sort ?? (sortMode === 'value' ? { key: 2, direction: -1 } : { key: 0, direction: 1 })
+                const active = activeSort.key === key
+                const Icon = active ? (activeSort.direction === 1 ? ArrowUp : ArrowDown) : ArrowDownUp
                 return (
-                  <th key={key} scope="col" aria-sort={active ? (sort.direction === 1 ? 'ascending' : 'descending') : undefined}>
+                  <th key={key} scope="col" aria-sort={active ? (activeSort.direction === 1 ? 'ascending' : 'descending') : undefined}>
                     <span className="mobile-value">{name}{key === 2 ? ' (CAD)' : ''}</span>
                     <button type="button" onClick={() => sortBy(key)} disabled={!ready}>{name} {unit && <span>{unit}</span>}<Icon className="size-3.5 shrink-0" aria-hidden="true" /></button>
                   </th>
