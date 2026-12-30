@@ -280,3 +280,14 @@
   .directory { padding-block: 2rem; }
 }
 
+.report-years-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.source-link-green {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .75rem;
+  color: var(--leaf);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.source-link-green:hover { opacity: .85; }
