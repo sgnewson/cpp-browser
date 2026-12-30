@@ -16,7 +16,7 @@ const disclosures: [Disclosure, Disclosure] = [
     holdings: current,
     markets: marketCount(current),
     marketValue: currentDisclosure.reportedMarketValue,
-    valueLabel: 'Total exposure',
+    valueLabel: 'Total value',
   },
   {
     year: 2025,

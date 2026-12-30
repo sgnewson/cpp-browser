@@ -2,8 +2,6 @@
 
 import { ArrowDown, ArrowDownUp, ArrowUp, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { getExposure } from '@/lib/holding-exposure'
-import { HoldingValueHistory } from './holding-value-history'
 
 export type Holding = [company: string, shares: number, marketValue: number, country: string]
 
@@ -15,15 +13,13 @@ const subscribe = () => () => {}
 const countryName = (name: string) => name.toLowerCase().replace(/\b[a-z]/g, (letter) => letter.toUpperCase()).replace(' Of ', ' of ')
 const columns = [
   { key: 0, name: 'Company name', unit: '' },
-  { key: 3, name: 'Country of exposure', unit: '' },
+  { key: 3, name: 'Country', unit: '' },
   { key: 2, name: 'Market value', unit: '(CAD)' },
 ] as const
 
 type Sort = { key: 0 | 2 | 3; direction: 1 | -1 }
 
-export const holdingKey = ([company, , , country]: Holding) => `${company.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ')}|${country}`
-
-export function HoldingsDirectory({ holdings, year, disclosureDate, history }: { holdings: Holding[]; year: number; disclosureDate: string; history: ReadonlyMap<string, readonly [number, number]> }) {
+export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings: Holding[]; year: number; disclosureDate: string }) {
   const [query, setQuery] = useState('')
   const [pagination, setPagination] = useState({ year, page: 0 })
   if (pagination.year !== year) setPagination({ year, page: 0 })
@@ -80,9 +76,8 @@ export function HoldingsDirectory({ holdings, year, disclosureDate, history }: {
           {query && <button type="button" onClick={clearQuery} aria-label="Clear search"><X className="size-4" aria-hidden="true" /></button>}
         </div>
       </div>
-      <p id="history-note" className="text-sm text-muted-foreground">Value trend: FY2025 → FY2026</p>
       <div className="holdings-panel">
-        <table id="holdings-table" className="holdings-table" role="table" aria-describedby="history-note exposure-note">
+        <table id="holdings-table" className="holdings-table" role="table">
           <caption className="sr-only">Foreign publicly traded equity holdings as at {disclosureDate}</caption>
           <thead role="rowgroup">
             <tr role="row">
@@ -96,30 +91,16 @@ export function HoldingsDirectory({ holdings, year, disclosureDate, history }: {
                   </th>
                 )
               })}
-              <th scope="col">FY2025 → FY2026</th>
-              <th scope="col">Exposure %</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
-            {visible.map(({ holding, index }) => {
-              const [company, shares, value, country] = holding
-              const exposure = getExposure(company, country, shares, year)
-              return (
-                <tr key={index} role="row">
-                  <th scope="row">{company}</th>
-                  <td className="country-cell"><span>{countryName(country)}</span></td>
-                  <td className="numeric value-cell">C${number.format(value)}M</td>
-                  <td className="history-cell"><HoldingValueHistory values={history.get(holdingKey(holding))} /></td>
-                  <td className="exposure-cell">
-                    {exposure ? (
-                      <a href={exposure.source} target="_blank" rel="noreferrer" className="exposure-link" aria-label={`${company}: ${exposure.label} exposure. SEC filing, share count as of ${exposure.date}`}>
-                        {exposure.label}<span className="mobile-value"> exposure</span>
-                      </a>
-                    ) : <span className="text-muted-foreground">Exposure unavailable</span>}
-                  </td>
-                </tr>
-              )
-            })}
+            {visible.map(({ holding: [company, , value, country], index }) => (
+              <tr key={index} role="row">
+                <th scope="row">{company}</th>
+                <td className="country-cell"><span>{countryName(country)}</span></td>
+                <td className="numeric value-cell">C${number.format(value)}M</td>
+              </tr>
+            ))}
           </tbody>
         </table>
         {matches.length === 0 && (

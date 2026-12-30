@@ -1,8 +1,8 @@
 'use client'
 
 import { ArrowUpRight, CalendarDays, Layers3 } from 'lucide-react'
-import { useMemo, useState, useSyncExternalStore } from 'react'
-import { HoldingsDirectory, holdingKey, type Holding } from './holdings-directory'
+import { useState, useSyncExternalStore } from 'react'
+import { HoldingsDirectory, type Holding } from './holdings-directory'
 
 export type Disclosure = {
   year: number
@@ -20,16 +20,6 @@ export function DisclosureBrowser({ disclosures }: { disclosures: [Disclosure, .
   const [selected, setSelected] = useState(disclosures[0])
   const ready = useSyncExternalStore(subscribe, () => true, () => false)
   const date = `March 31, ${selected.year}`
-  const history = useMemo(() => {
-    const previous = new Map(disclosures.find(({ year }) => year === 2025)?.holdings.map((row) => [holdingKey(row), row[2]]))
-    const comparisons = new Map<string, readonly [number, number]>()
-    for (const row of disclosures.find(({ year }) => year === 2026)?.holdings ?? []) {
-      const key = holdingKey(row)
-      const prior = previous.get(key)
-      if (prior !== undefined) comparisons.set(key, [prior, row[2]])
-    }
-    return comparisons
-  }, [disclosures])
 
   return (
     <>
@@ -68,10 +58,9 @@ export function DisclosureBrowser({ disclosures }: { disclosures: [Disclosure, .
             <div><dt>{selected.valueLabel}</dt><dd>C${(selected.marketValue / 1000).toFixed(2)}B</dd></div>
           </dl>
         </section>
-        <HoldingsDirectory holdings={selected.holdings} year={selected.year} disclosureDate={date} history={history} />
+        <HoldingsDirectory holdings={selected.holdings} year={selected.year} disclosureDate={date} />
         <footer className="border-t py-5 text-sm text-muted-foreground">
-          <p id="exposure-note">Exposure % compares CPP&apos;s reported share exposure with issuer-reported shares outstanding near year-end. It can include derivatives and does not measure direct ownership. Estimates are shown only where a share count was verified.</p>
-          <p className="mt-2">Source: CPP Investments, FY{selected.year}.</p>
+          <p>Source: CPP Investments, FY{selected.year}.</p>
         </footer>
       </main>
     </>
