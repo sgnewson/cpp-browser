@@ -1,6 +1,6 @@
 {
-  "name": "Equity Ledger — CPP Investments FY2026",
-  "short_name": "Equity Ledger",
+  "name": "CPP Browser — CPP Investments FY2026",
+  "short_name": "CPP Browser",
   "description": "Search CPP Investments’ FY2026 foreign publicly traded equity holdings.",
   "start_url": "/",
   "display": "standalone",

@@ -16,7 +16,7 @@ export default function Page() {
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Layers3 className="size-5" aria-hidden="true" />
             </span>
-            <span className="font-semibold tracking-tight">Equity Ledger</span>
+            <span className="font-semibold tracking-tight">CPP Browser</span>
           </div>
           <a href={source} target="_blank" rel="noreferrer" className="source-link inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium">
             Original disclosure <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -28,19 +28,17 @@ export default function Page() {
           <div className="report-intro">
             <p className="report-kicker font-mono"><span aria-hidden="true" /> CPP INVESTMENTS <span className="report-separator" aria-hidden="true">/</span> FY2026</p>
             <h1 id="report-title" className="text-balance">Foreign Publicly<br className="hidden lg:block" /> Traded Equities</h1>
-            <p className="report-description text-pretty">Explore CPP Investments&apos; disclosed exposure to publicly traded equities outside Canada.</p>
-            <p className="report-date"><CalendarDays className="size-4 shrink-0" aria-hidden="true" /> As at March 31, 2026</p>
+            <p className="report-date"><CalendarDays className="size-4 shrink-0" aria-hidden="true" /> March 31, 2026</p>
           </div>
           <dl className="report-stats">
-            <div><dt>Disclosed holdings</dt><dd>{number.format(rows.length)}</dd></div>
-            <div><dt>Countries and markets</dt><dd>{number.format(markets)}</dd></div>
-            <div><dt>Total equity exposure</dt><dd>C${(disclosure.reportedMarketValue / 1000).toFixed(2)}B</dd></div>
+            <div><dt>Holdings</dt><dd>{number.format(rows.length)}</dd></div>
+            <div><dt>Markets</dt><dd>{number.format(markets)}</dd></div>
+            <div><dt>Total exposure</dt><dd>C${(disclosure.reportedMarketValue / 1000).toFixed(2)}B</dd></div>
           </dl>
         </section>
         <HoldingsDirectory holdings={rows} />
-        <footer className="flex flex-col gap-1 border-t py-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>Source: CPP Investments, fiscal year ended March 31, 2026.</p>
-          <p>Share counts and market values are shown as reported.</p>
+        <footer className="border-t py-5 text-sm text-muted-foreground">
+          <p>Source: CPP Investments, FY2026.</p>
         </footer>
       </main>
     </>

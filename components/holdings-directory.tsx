@@ -64,7 +64,7 @@ export function HoldingsDirectory({ holdings }: { holdings: Holding[] }) {
         <div>
           <h2 id="holdings-title">Equity holdings</h2>
           <p id="match-count" role="status" className="text-sm text-muted-foreground">
-            {term ? `${number.format(matches.length)} of ${number.format(holdings.length)} holdings` : `${number.format(holdings.length)} holdings in this disclosure`}
+            {term ? `${number.format(matches.length)} of ${number.format(holdings.length)} holdings` : `${number.format(holdings.length)} holdings`}
           </p>
         </div>
         <div role="search" aria-label="Equity holdings" className="search-field">
@@ -84,7 +84,7 @@ export function HoldingsDirectory({ holdings }: { holdings: Holding[] }) {
                 const Icon = active ? (sort.direction === 1 ? ArrowUp : ArrowDown) : ArrowDownUp
                 return (
                   <th key={key} scope="col" aria-sort={active ? (sort.direction === 1 ? 'ascending' : 'descending') : undefined}>
-                    <span className="mobile-label">{name} {unit}</span>
+                    <span className="mobile-value">{name}{key === 2 ? ' (CAD)' : ''}</span>
                     <button type="button" onClick={() => sortBy(key)} disabled={!ready}>{name} {unit && <span>{unit}</span>}<Icon className="size-3.5 shrink-0" aria-hidden="true" /></button>
                   </th>
                 )
@@ -96,8 +96,14 @@ export function HoldingsDirectory({ holdings }: { holdings: Holding[] }) {
               <tr key={index} role="row">
                 <th scope="row">{company}</th>
                 <td className="country-cell"><span>{countryName(country)}</span></td>
-                <td className="numeric"><span className="mobile-label" aria-hidden="true">Shares (000s)</span>{number.format(shares)}</td>
-                <td className="numeric value-cell"><span className="mobile-label" aria-hidden="true">Market value (CAD $M)</span>{number.format(value)}</td>
+                <td className="numeric">
+                  <span className="desktop-value">{number.format(shares)}</span>
+                  <span className="mobile-value">{number.format(shares * 1_000)} shares</span>
+                </td>
+                <td className="numeric value-cell">
+                  <span className="desktop-value">{number.format(value)}</span>
+                  <span className="mobile-value">C${number.format(value)}M</span>
+                </td>
               </tr>
             ))}
           </tbody>

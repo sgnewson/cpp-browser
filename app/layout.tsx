@@ -7,7 +7,7 @@ const geist = Geist({ subsets: ['latin'], variable: '--geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Equity Ledger — CPP Investments FY2026',
+  title: 'CPP Browser — CPP Investments FY2026',
   description: 'Search CPP Investments’ foreign publicly traded equity holdings as at March 31, 2026, by company name.',
   manifest: '/manifest.webmanifest',
   icons: { icon: '/ledger.svg' },
