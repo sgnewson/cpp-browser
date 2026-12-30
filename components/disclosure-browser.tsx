@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, CalendarDays, Layers3 } from 'lucide-react'
+import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import { useState, useSyncExternalStore } from 'react'
 import { HoldingsDirectory, type Holding } from './holdings-directory'
 
@@ -23,30 +23,22 @@ export function DisclosureBrowser({ disclosures }: { disclosures: [Disclosure, .
 
   return (
     <>
-      <header className="border-b bg-card">
-        <div className="shell flex min-h-16 items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Layers3 className="size-5" aria-hidden="true" />
-            </span>
-            <span className="font-semibold tracking-tight">CPP Browser</span>
-          </div>
-          <a href={selected.source} target="_blank" rel="noreferrer" className="source-link inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium">
-            Original disclosure <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-        </div>
-      </header>
       <main className="shell py-5 sm:py-8">
         <section aria-labelledby="report-title" className="report-cover rounded-2xl">
           <div className="report-intro">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <p className="report-kicker font-mono"><span aria-hidden="true" /> CPP INVESTMENTS</p>
-              <div className="report-years font-mono" role="group" aria-label="Fiscal year">
-                {disclosures.map((disclosure) => (
-                  <button key={disclosure.year} type="button" aria-pressed={selected.year === disclosure.year} disabled={!ready} onClick={() => setSelected(disclosure)}>
-                    FY{disclosure.year}
-                  </button>
-                ))}
+              <div className="report-years-wrap">
+                <div className="report-years font-mono" role="group" aria-label="Fiscal year">
+                  {disclosures.map((disclosure) => (
+                    <button key={disclosure.year} type="button" aria-pressed={selected.year === disclosure.year} disabled={!ready} onClick={() => setSelected(disclosure)}>
+                      FY{disclosure.year}
+                    </button>
+                  ))}
+                </div>
+                <a href={selected.source} target="_blank" rel="noreferrer" className="source-link-green">
+                  Original disclosure <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
             <h1 id="report-title" className="text-balance">Foreign Publicly<br className="hidden lg:block" /> Traded Equities</h1>
