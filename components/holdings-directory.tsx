@@ -5,7 +5,7 @@ import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
 
 export type Holding = [company: string, shares: number, marketValue: number, country: string]
 
-const pageSize = 12
+const pageSize = 50
 const number = new Intl.NumberFormat('en-CA')
 const collator = new Intl.Collator('en-CA', { sensitivity: 'base' })
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim().replace(/\s+/g, ' ')
