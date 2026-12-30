@@ -27,7 +27,7 @@ export function DisclosureBrowser({ disclosures }: { disclosures: [Disclosure, .
         <section aria-labelledby="report-title" className="report-cover rounded-2xl">
           <div className="report-intro">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <p className="report-kicker font-mono"><span aria-hidden="true" /> CPP INVESTMENTS</p>
+              <p id="report-title" className="report-kicker font-mono"><span aria-hidden="true" /> CPP INVESTMENTS — Foreign Publicly Traded Equities</p>
               <div className="report-years-wrap">
                 <div className="report-years font-mono" role="group" aria-label="Fiscal year">
                   {disclosures.map((disclosure) => (
@@ -41,7 +41,6 @@ export function DisclosureBrowser({ disclosures }: { disclosures: [Disclosure, .
                 </a>
               </div>
             </div>
-            <h1 id="report-title" className="text-balance">Foreign Publicly<br className="hidden lg:block" /> Traded Equities</h1>
             <p className="report-date"><CalendarDays className="size-4 shrink-0" aria-hidden="true" /> {date}</p>
           </div>
           <dl className="report-stats">
