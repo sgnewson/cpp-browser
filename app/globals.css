@@ -291,3 +291,20 @@
   text-underline-offset: 2px;
 }
 .source-link-green:hover { opacity: .85; }
+
+.directory-controls { display: flex; flex-direction: column; gap: .75rem; }
+.sort-field select {
+  min-height: 2.75rem;
+  padding: 0 .85rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: .875rem;
+}
+.sort-field select:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (min-width: 40rem) {
+  .directory-controls { flex-direction: row; align-items: center; gap: .75rem; }
+  .sort-field { flex-shrink: 0; }
+  .search-field { width: min(48%, 24rem); }
+}
