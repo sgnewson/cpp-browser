@@ -20,9 +20,12 @@ const columns = [
 
 type Sort = { key: 0 | 1 | 2 | 3; direction: 1 | -1 }
 
-export function HoldingsDirectory({ holdings }: { holdings: Holding[] }) {
+export function HoldingsDirectory({ holdings, year, disclosureDate }: { holdings: Holding[]; year: number; disclosureDate: string }) {
   const [query, setQuery] = useState('')
-  const [page, setPage] = useState(0)
+  const [pagination, setPagination] = useState({ year, page: 0 })
+  if (pagination.year !== year) setPagination({ year, page: 0 })
+  const page = pagination.year === year ? pagination.page : 0
+  const setPage = (page: number) => setPagination({ year, page })
   const [sort, setSort] = useState<Sort | null>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const ready = useSyncExternalStore(subscribe, () => true, () => false)
@@ -76,7 +79,7 @@ export function HoldingsDirectory({ holdings }: { holdings: Holding[] }) {
       </div>
       <div className="holdings-panel">
         <table id="holdings-table" className="holdings-table" role="table">
-          <caption className="sr-only">Foreign publicly traded equity holdings as at March 31, 2026</caption>
+          <caption className="sr-only">Foreign publicly traded equity holdings as at {disclosureDate}</caption>
           <thead role="rowgroup">
             <tr role="row">
               {columns.map(({ key, name, unit }) => {

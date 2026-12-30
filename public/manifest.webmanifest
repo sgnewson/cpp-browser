@@ -1,7 +1,7 @@
 {
-  "name": "CPP Browser — CPP Investments FY2026",
+  "name": "CPP Browser — CPP Investments holdings",
   "short_name": "CPP Browser",
-  "description": "Search CPP Investments’ FY2026 foreign publicly traded equity holdings.",
+  "description": "Search CPP Investments’ FY2025 and FY2026 foreign publicly traded equity holdings.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3f5f1",
